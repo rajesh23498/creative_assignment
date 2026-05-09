@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simple Image Gallery</title>
+  <style>
+    /*body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f0f0f0;
+    }*/
+    .gallery {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .gallery img {
+      width: 200px;
+      height: 150px;
+      object-fit: cover;
+      cursor: pointer;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      transition: transform 0.2s;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+      border-color: #777;
+    }
+
+    /* Lightbox (popup) styling */
+    .lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Image Gallery</h2>
+
+<div class="gallery">
+  <img src="assets/images/blog/blog-1/1.png" alt="Image 1" onclick="openLightbox(this.src)">
+  <img src="assets/images/blog/blog-1/1.png" alt="Image 2" onclick="openLightbox(this.src)">
+  <img src="assets/images/blog/blog-1/1.png" alt="Image 3" onclick="openLightbox(this.src)">
+  <img src="assets/images/blog/blog-1/1.png" alt="Image 4" onclick="openLightbox(this.src)">
+</div>
+
+<!-- Lightbox Container -->
+<div class="lightbox" id="lightbox">
+  <button class="close-btn" onclick="closeLightbox()">✖</button>
+  <img id="lightbox-img" src="" alt="Expanded Image">
+</div>
+
+<script>
+  function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').style.display = 'flex';
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
